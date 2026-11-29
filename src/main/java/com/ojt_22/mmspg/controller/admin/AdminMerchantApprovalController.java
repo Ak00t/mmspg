@@ -75,7 +75,7 @@ public class AdminMerchantApprovalController {
     @PutMapping("/{id}")
     @Auditable(menuName = "Merchant Management", action = "UPDATE", targetType = "MERCHANT", targetId = "#id")
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPPORT')")
-    @Operation(summary = "Update Merchant", description = "Updates merchant business name and registration number.")
+    @Operation(summary = "Update Merchant", description = "Updates merchant business name. Merchant code is auto-generated and immutable.")
     public ResponseEntity<?> updateMerchant(
             @PathVariable UUID id, 
             @RequestBody Map<String, String> requestBody) {

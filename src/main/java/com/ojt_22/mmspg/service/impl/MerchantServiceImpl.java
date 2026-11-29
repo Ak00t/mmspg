@@ -296,8 +296,10 @@ public class MerchantServiceImpl implements MerchantService {
 		Merchant merchant = merchantRepository.findById(merchantId)
 				.orElseThrow(() -> new IllegalArgumentException("Merchant not found with ID: " + merchantId));
 
-		merchant.setBusinessName(businessName);
-		merchant.setMerchantCode(merchantCode);
+		if (businessName != null && !businessName.trim().isEmpty()) {
+			merchant.setBusinessName(businessName.trim());
+		}
+		// merchantCode is auto-generated and immutable - do not update
 		merchant.setUpdatedAt(LocalDateTime.now());
 
 		merchantRepository.save(merchant);

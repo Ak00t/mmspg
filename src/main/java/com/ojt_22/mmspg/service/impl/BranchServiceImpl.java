@@ -113,17 +113,7 @@ public class BranchServiceImpl implements BranchService {
 			branch.setMerchant(merchant);
 		}
 
-		// 🔴 ၂။ Branch Code ပါလာမှသာ (null မဟုတ်မှသာ) စစ်ဆေးပြီး အစားထိုးမည်
-		if (request.getBranchCode() != null && !branch.getBranchCode()
-				.equals(request.getBranchCode())) {
-			UUID merchantIdToCheck = request.getMerchantId() != null ? request.getMerchantId()
-					: branch.getMerchant()
-							.getId();
-			if (branchRepository.existsByBranchCodeAndMerchantId(request.getBranchCode(), merchantIdToCheck)) {
-				throw new IllegalArgumentException("Branch code already exists for this merchant.");
-			}
-			branch.setBranchCode(request.getBranchCode());
-		}
+		// 🔴 ၂။ Branch Code သည် auto-generated ဖြစ်ပြီး immutable ဖြစ်သဖြင့် update မပြုလုပ်ပါ
 
 		// 🔴 ၃။ အခြား Data များ ပါလာမှသာ (null မဟုတ်မှသာ) အစားထိုးမည်
 		if (request.getBranchName() != null) {
